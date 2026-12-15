@@ -1,0 +1,41 @@
+\section{Introduction}\label{sec:intro}\owner{F + A}
+
+Population-based metaheuristics \citep{eiben2015,dorigo2004,kennedy1995} such as genetic algorithms (GA), particle swarm
+optimisation (PSO) and ant colony optimisation (ACO) are self-organising search
+processes: global order (a good solution) emerges from local interactions
+(selection and recombination; attraction to personal and social bests; pheromone
+reinforcement) \slide{L01 s.18--22}. The lecture claims that the methods have
+complementary strengths -- PSO was designed for continuous problems
+\slide{L04 s.56}, ACO for discrete problems represented as graphs \slide{L03 s.38},
+and the GA is generic as long as an encoding is found \slide{L02 s.60}.
+This report tests these claims experimentally.
+
+Following Option~A of the exercise \citep{exercise2026} and using the lecture slides \citep{lectureslides2026}, we compare \textbf{three techniques} on
+\textbf{two problems that differ in structure} (3 + 2 = 5, the required minimum):
+
+\begin{table}[h]\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+ & \textbf{A3: continuous benchmark functions} & \textbf{A2: multidimensional knapsack} \\ \midrule
+Search space  & $\mathbb{R}^d$, box-constrained, $d\in\{2,10,30\}$ & $\{0,1\}^n$, $m=5$ constraints, $n\in\{100,250,500\}$ \\
+GA            & real-valued (BLX-$\alpha$, Gaussian mutation) & binary (uniform crossover, bit flip) \\
+PSO           & standard PSO; gbest vs.\ ring; constant vs.\ decreasing $\omega$ & binary PSO (sigmoid) \\
+ACO           & ACO$_\mathbb{R}$ (solution archive) & pheromone on items, constructive \\
+Constraints   & bounds only & repair vs.\ penalty \\
+Baselines     & random search, multistart Nelder--Mead & random search, greedy \\ \bottomrule
+\end{tabularx}
+\caption{Overview of the study.}\label{tab:overview}
+\end{table}
+
+\paragraph{Research questions} (from the exercise, Section 2.3).
+\begin{enumerate}[label=\textbf{Q\arabic*},nosep]
+  \item Which technique reaches the best solutions, and how far are they from the optimum / best-known value?
+  \item How fast does each technique get there (convergence curves, evaluations to a target)?
+  \item How do runtime and solution quality change with the problem size?
+  \item How sensitive is each technique to its main parameters?
+  \item Why? -- explained with exploration/exploitation, premature convergence and diversity,
+        positive feedback through pheromone, constraint handling and solution encoding.
+\end{enumerate}
+Our expectations were written down \emph{before} the experiments (\cref{sec:hypotheses})
+and are checked against the results in \cref{sec:discussion}.
+
+\paragraph{Contributions.} \todo{Phase 5: 3 bullet points with the main findings.}

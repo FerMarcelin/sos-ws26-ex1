@@ -1,0 +1,15 @@
+# Phase 2 checkpoint for A3: small budget, quick (< 2 min on a laptop).
+# Purpose: prove that the pipeline works, NOT to produce report results.
+experiment: a3_smoke
+seeds: [0, 1, 2]
+budget: {per_dim: 2000}          # evaluations = 2000 * d
+targets: [1.0, 0.01]             # absolute error f - f* (f* = 0)
+problems:
+  - {type: continuous, functions: [rastrigin, rosenbrock, schwefel], dims: [2, 10]}
+algorithms:
+  - {name: pso, label: pso_gbest, grid: {topology: gbest}}
+  - {name: pso, label: pso_ring,  grid: {topology: ring}}
+  - {name: ga_real}
+  - {name: acor}
+  - {name: random_search}
+  - {name: nelder_mead}

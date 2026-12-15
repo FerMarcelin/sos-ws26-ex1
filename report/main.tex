@@ -1,0 +1,86 @@
+% =====================================================================
+%  Self-Organising Systems (188.413), WS 2026/27 - Exercise 1 report
+%  Version 0.1 (Phase 1 plan + hypotheses), 14 Dec 2026
+%
+%  Build:   cd report && latexmk -pdf main.tex      (or upload the folder to Overleaf)
+%  Status markers used in the text:
+%     \todo{...}     something we still have to write / fill in (red)
+%     \owner{F|A}    who is responsible for a section (F = Fer, A = Aaradhya)
+%  Before hand-in: search for "\todo" - there must be none left, and set
+%  \showownersfalse below.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,multirow}
+\usepackage{adjustbox}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+\usepackage[section]{placeins}   % floats stay inside their section
+
+% ---------- workflow macros ------------------------------------------
+\newif\ifshowowners \showownerstrue           % set \showownersfalse before hand-in
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO:} #1\textbf{]}}}
+\newcommand{\owner}[1]{\ifshowowners\marginpar{\footnotesize\textcolor{blue}{owner: #1}}\fi}
+\newcommand{\slide}[1]{[#1]}                  % lecture slide reference, e.g. \slide{L04 s.53}
+% include a figure if it exists, otherwise draw a placeholder box (so the
+% document always compiles, also before the experiments have run)
+\newcommand{\resultfig}[4][0.85\linewidth]{%
+  \begin{figure}[t]\centering
+  \IfFileExists{#2}{\includegraphics[width=#1]{#2}}%
+    {\fbox{\parbox[c][3.2cm][c]{0.8\linewidth}{\centering\small\textcolor{gray}{%
+      figure not generated yet:\\ \texttt{\detokenize{#2}}}}}}%
+  \caption{#3}\label{#4}\end{figure}}
+% include a generated LaTeX table if it exists
+\newcommand{\resulttable}[2]{\IfFileExists{#1}{\input{#1}}{%
+  \begin{center}\fbox{\parbox{0.8\linewidth}{\centering\small\textcolor{gray}{%
+  table not generated yet: \texttt{\detokenize{#1}} -- #2}}}\end{center}}}
+
+\newcommand{\pbest}{\mathit{pBest}}
+\newcommand{\gbest}{\mathit{gBest}}
+\newcommand{\lbest}{\mathit{lBest}}
+
+\title{\textbf{Exercise 1: Heuristic Optimisation}\\[2pt]
+  \large Comparing GA, PSO and ACO on continuous benchmark functions\\
+  and the multidimensional knapsack problem (Topic A)}
+\author{Fer \todo{full name, matr.\ no.} \and Aaradhya \todo{full name, matr.\ no.}\\[2pt]
+  \small Self-Organising Systems (188.413 VU), TU Wien, WS 2026/27 -- Group \todo{no.}}
+\date{\todo{hand-in date} \quad (draft v0.1: plan \& hypotheses, 14 Dec 2026)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\todo{Write last (Phase 5), 120--150 words: problems, techniques, setup in one sentence,
+the 3--4 main findings with numbers, and the one-sentence conclusion.}
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+\input{sections/01_introduction}
+\input{sections/02_problems}
+\input{sections/03_methods}
+\input{sections/04_setup}
+\input{sections/05_hypotheses}
+\input{sections/06_results_a3}
+\input{sections/07_results_a2}
+\input{sections/08_discussion}
+\input{sections/09_conclusion}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\appendix
+\input{sections/A_appendix}
+
+\end{document}

@@ -1,0 +1,10 @@
+instance,n,m,alpha,lp_bound,milp_value,milp_status,milp_time_s,reference,reference_kind
+synthcb1_01,100,5,0.25,24491.358,24213.0,optimal,16.2,24213.0,optimum_highs
+synthcb1_11,100,5,0.5,43582.627,43394.0,optimal,10.8,43394.0,optimum_highs
+synthcb1_21,100,5,0.75,59235.199,59040.0,optimal,2.3,59040.0,optimum_highs
+synthcb2_01,250,5,0.25,59527.711,59398.0,time_limit_best_found,20.0,59398.0,best_found_highs
+synthcb2_11,250,5,0.5,110422.731,110292.0,time_limit_best_found,20.0,110292.0,best_found_highs
+synthcb2_21,250,5,0.75,152301.913,152173.0,time_limit_best_found,20.0,152173.0,best_found_highs
+synthcb3_01,500,5,0.25,122165.914,121994.0,time_limit_best_found,20.0,121994.0,best_found_highs
+synthcb3_11,500,5,0.5,225324.699,225237.0,time_limit_best_found,20.0,225237.0,best_found_highs
+synthcb3_21,500,5,0.75,308183.55,308055.0,time_limit_best_found,20.0,308055.0,best_found_highs

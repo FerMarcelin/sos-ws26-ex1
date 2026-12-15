@@ -1,0 +1,14 @@
+# OFFLINE test for A2 before the real data is downloaded.
+# Needs: python scripts/download_mkp.py --synthetic   (creates data/mkp/synthcb*.txt)
+experiment: a2_smoke_synthetic
+seeds: [0, 1, 2]
+budget: {per_item: 50}                 # 5,000 evaluations for n = 100
+targets: [5.0, 1.0]                    # % gap to the reference value
+problems:
+  - {type: mkp, files: [data/mkp/synthcb1.txt], indices: [0], references: data/mkp/references_synth.csv}
+algorithms:
+  - {name: ga_binary, problem_params: {handling: [repair, penalty]}}
+  - {name: bpso,      problem_params: {handling: [repair, penalty]}}
+  - {name: aco_mkp}
+  - {name: random_search_binary}
+  - {name: greedy_mkp}

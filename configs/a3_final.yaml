@@ -1,0 +1,18 @@
+# Phase 4b - final A3 runs (report results). Seeds 0-4, d in {2, 10, 30},
+# budget 10,000 * d (PDF A3). FILL IN the tuned values after a3_tuning (marked TODO).
+experiment: a3_final
+seeds: {start: 0, count: 5}
+budget: {per_dim: 10000}
+targets: [1.0, 0.01]
+problems:
+  - {type: continuous, functions: [rastrigin, rosenbrock, schwefel], dims: [2, 10, 30]}
+algorithms:
+  # PSO: two topologies + two inertia settings (PDF A3 requirement)
+  - {name: pso, label: pso_gbest,       grid: {topology: gbest, w: 0.7298, c1: 1.49618}}   # TODO tuned w, c1
+  - {name: pso, label: pso_ring,        grid: {topology: ring,  w: 0.7298, c1: 1.49618}}   # TODO same tuned values
+  - {name: pso, label: pso_gbest_wlin,  grid: {topology: gbest, w: 0.9, w_end: 0.4, c1: 2.0, c2: 2.0}}
+  - {name: ga_real, grid: {pop_size: 50, pm_scale: 1.0}}                                   # TODO tuned
+  - {name: acor,    grid: {archive_size: 50, q: 0.1}}                                      # TODO tuned
+  # baselines
+  - {name: random_search}
+  - {name: nelder_mead}

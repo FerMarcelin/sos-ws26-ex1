@@ -1,0 +1,18 @@
+# Phase 4a - tuning + parameter sensitivity for A3 (PDF 2.2 "same tuning effort", 2.3 Q4).
+# Every technique gets the SAME tuning effort: a 3 x 3 grid = 9 configurations,
+# 3 tuning seeds (100-102, disjoint from the final seeds 0-4), d = 10, full budget.
+# The same grids are the parameter-sensitivity analysis required by question 4.
+experiment: a3_tuning
+seeds: [100, 101, 102]
+budget: {per_dim: 10000}
+targets: [1.0, 0.01]
+problems:
+  - {type: continuous, functions: [rastrigin, rosenbrock, schwefel], dims: [10]}
+algorithms:
+  - name: pso
+    label: pso_gbest
+    grid: {topology: gbest, w: [0.4, 0.7298, 0.9], c1: [1.0, 1.49618, 2.0]}   # c2 = c1 automatically
+  - name: ga_real
+    grid: {pop_size: [20, 50, 100], pm_scale: [0.5, 1.0, 2.0]}
+  - name: acor
+    grid: {archive_size: [10, 50, 100], q: [0.01, 0.1, 0.5]}

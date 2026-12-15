@@ -1,0 +1,15 @@
+# Phase 4a - tuning + parameter sensitivity for A2. Same tuning effort for every
+# technique: 3 x 3 grid = 9 configurations, seeds 100-102, one medium instance
+# (n = 250, alpha = 0.5), full budget, repair handling (penalty is analysed separately).
+experiment: a2_tuning
+seeds: [100, 101, 102]
+budget: {per_item: 200}
+targets: [5.0, 1.0]
+problems:
+  - {type: mkp, files: [data/mkp/mknapcb2.txt], indices: [10]}
+algorithms:
+  - {name: ga_binary, grid: {pop_size: [50, 100, 200], pm_scale: [0.5, 1.0, 2.0]}}
+  - {name: bpso,      grid: {w: [0.6, 0.8, 1.0], vmax: [2.0, 4.0, 6.0]}}
+  - {name: aco_mkp,   grid: {rho: [0.02, 0.1, 0.3], beta: [1.0, 2.0, 5.0]}}
+  # Extra: penalty-coefficient sensitivity (lecture [L04 s.50]: "optimal r_i are problem dependent")
+  - {name: ga_binary, label: ga_binary_penalty_rho, problem_params: {handling: penalty, penalty_rho: [0.5, 1.0, 2.0, 5.0]}}

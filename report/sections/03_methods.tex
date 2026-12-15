@@ -1,0 +1,112 @@
+\section{Techniques and problem representation}\label{sec:methods}
+The exercise assesses ``how you represent the problem domain'' (Section 2.5); this
+section therefore states, for every technique and problem, the encoding, the fitness
+function and the constraint handling. Notation follows the lecture slides.
+
+\subsection{Common framework}\owner{F}
+All techniques run inside one framework (\texttt{sos/core/budget.py}). A wrapper counts
+every fitness evaluation and stops the algorithm \emph{exactly} when the budget is used
+up, so all techniques get the same budget even if their population sizes differ.
+The wrapper also records every improvement of the best-so-far solution, from which
+convergence curves and evaluations-to-target are computed. Algorithms minimise a
+\emph{fitness}; we report the \emph{quality} in natural units (A3: $f(\mathbf{x})$;
+A2: profit of a \emph{feasible} solution -- an infeasible solution never counts as a result).
+
+\subsection{Techniques for A3 (continuous)}\owner{F}
+\paragraph{PSO.} Each particle $i$ has a position $\mathbf{x}_i$ (a solution), a velocity $\mathbf{v}_i$
+and a personal best $\pbest_i$ \slide{L04 s.6}. With inertia $\omega$ and acceleration
+coefficients $c_1,c_2$ \slide{L04 s.29}:
+\begin{equation}
+\mathbf{v}_i \leftarrow \omega\mathbf{v}_i + c_1\mathbf{r}_1\odot(\pbest_i-\mathbf{x}_i)
+ + c_2\mathbf{r}_2\odot(\lbest_i-\mathbf{x}_i),\qquad
+\mathbf{x}_i \leftarrow \mathbf{x}_i + \mathbf{v}_i,
+\end{equation}
+$\mathbf{r}_1,\mathbf{r}_2\sim U[0,1]^d$. $\lbest_i$ is the best personal best in the
+neighbourhood of $i$: the whole swarm (\textbf{gbest}, $\lbest_i=\gbest$) or the
+\textbf{ring} $\{i-1,i,i+1\}$ \slide{L04 s.38--39} \citep{kennedy2002topology}. Inertia is either constant
+($\omega=0.7298$, $c_1=c_2=1.49618$, the constriction-equivalent setting of
+\citet{clerc2002}) or decreases linearly from 0.9 to 0.4 over the budget \citep{shi1998}.
+Velocities are clamped to $\pm v_{\max}=\pm0.2(ub-lb)$; positions leaving the box are
+clipped and that velocity component is set to zero. Swarm size $N=40$.
+\todo{F: final values after tuning.}
+
+\paragraph{Real-valued GA.} Evolutionary cycle \slide{L02 s.64--65} with tournament
+selection ($k=3$), BLX-$\alpha$ crossover ($\alpha_{\text{BLX}}=0.5$, $p_c=0.9$)
+\citep{eshelman1993}, Gaussian mutation per gene with probability $p_m = s_m/d$
+(``$\approx 1/L$ per gene'' \slide{L02 s.74}) and step $\sigma=0.1(ub-lb)$, and
+generational replacement with 2 elites \slide{L02 s.92}. Population size $\mu$.
+\todo{F: final $\mu$, $s_m$.}
+
+\paragraph{ACO$_\mathbb{R}$.} ACO for continuous domains \citep{socha2008}: the pheromone is an
+archive of the $k$ best solutions $\mathbf{s}_1,\dots,\mathbf{s}_k$ (sorted). Solution $l$ is
+chosen as a ``guide'' with probability $\propto w_l$ and every coordinate is sampled from
+a Gaussian around it:
+\begin{equation}
+w_l=\frac{1}{qk\sqrt{2\pi}}\,e^{-\frac{(l-1)^2}{2q^2k^2}},\qquad
+\sigma_l^i=\xi\sum_{e=1}^{k}\frac{|s_e^i-s_l^i|}{k-1}.
+\end{equation}
+A small $q$ concentrates sampling around the best solutions (exploitation); $\xi$
+controls how fast the search narrows (like evaporation). New solutions replace the worst
+archive members -- positive feedback, as pheromone reinforcement in the Ant System
+\slide{L03 s.55}. $n_{\text{ants}}=10$ per iteration, $\xi=0.85$. \todo{F: final $k$, $q$.}
+
+\subsection{Techniques for A2 (MKP)}\owner{A}
+\paragraph{Encoding and constraint handling.} A solution is a bit string, one bit per item
+(1 = packed) \slide{L02 s.90}. Random bit strings almost always violate a constraint, so we compare two
+methods (exercise A2; lecture \slide{L02 s.90}, \slide{L04 s.49--50}):
+\begin{itemize}[nosep]
+\item \textbf{Repair} \citep{chu1998}: items are ranked by the pseudo-utility
+  $u_j = p_j / \sum_i (r_{ij}/b_i)$ (profit per unit of capacity-normalised resource).
+  DROP: remove packed items in increasing $u_j$ until the solution is feasible;
+  ADD: add unpacked items in decreasing $u_j$ while they fit. The result is feasible and
+  maximal, and it is written back into the population (Lamarckian).
+\item \textbf{Penalty}: the search maximises
+  $F(\mathbf{x}) = \sum_j p_jx_j - \rho_{\text{pen}}\,P\sum_i \max\!\big(0,\tfrac{\sum_j r_{ij}x_j-b_i}{b_i}\big)$,
+  $P=\sum_j p_j$, i.e.\ an overload of 1\% of one capacity costs $\rho_{\text{pen}}\%$ of the total
+  profit. Removing the overload costs about $\alpha_{\text{tight}}\cdot P$ per unit of relative
+  violation, so $\rho_{\text{pen}}>\alpha_{\text{tight}}$ is needed; we use $\rho_{\text{pen}}=2$ and
+  study its sensitivity (lecture: ``optimal $r_i$ are problem dependent'' \slide{L04 s.50}).
+\end{itemize}
+
+\paragraph{Binary GA.} Tournament selection ($k=2$), uniform crossover ($p_c=0.9$), bit-flip
+mutation with $p_m = s_m/n$, 2 elites, population $\mu=100$. \todo{A: final values.}
+
+\paragraph{Binary PSO.} Velocities stay real; positions are sampled with the sigmoid
+(``Boolean codification'' \slide{L04 s.53}, \citet{kennedy1997binary}):
+$x_{ij}=1$ if $\text{rand}()\le \text{Sig}(v_{ij})=1/(1+e^{-v_{ij}})$. Velocities are clamped to
+$\pm v_{\max}$; $v_{\max}$ therefore fixes a minimum bit-flip probability
+($\text{Sig}(-4)\approx1.8\%$), acting like a mutation rate. gbest topology, $N=30$.
+\todo{A: final $\omega$, $v_{\max}$.}
+
+\paragraph{ACO with item pheromone.} Following the exercise (``put pheromone on the items'')
+and \citet{leguizamon1999}: item $j$ carries pheromone $\tau_j$ and heuristic
+$\eta_j=u_j/\max_l u_l$. An ant repeatedly adds a not-yet-packed item that still fits, with
+probability $\tau_j^\alpha\eta_j^\beta/\sum_l\tau_l^\alpha\eta_l^\beta$ (the Ant System transition rule
+\slide{L03 s.52}; formula rebuilt in standard form because the slide glyphs are broken), until no item fits.
+Every ant therefore builds a feasible, maximal solution -- constraint handling is part of the
+construction. Update in MAX--MIN style \slide{L03 s.76--77} \citep{stutzle2000}: only the
+iteration-best ant deposits, $\tau_j\leftarrow(1-\rho)\tau_j+\rho\,[j\in S_{\text{best}}]$,
+$\tau_j\in[0.01,1]$, initialised at $\tau_{\max}=1$; 20 ants, $\alpha=1$.
+\todo{A: final $\rho$, $\beta$.}
+\emph{Implementation note:} sampling a random order of all items with weights
+$\tau^\alpha\eta^\beta$ (Plackett--Luce, Gumbel trick) and packing items in that order when they fit
+is exactly equivalent to the step-by-step rule, because an item that does not fit never fits
+later; this lets us construct all ants in parallel.
+
+\subsection{Baselines}\owner{F + A}
+\textbf{Random search} with the same budget (A3: uniform in the box; A2: uniform bit strings
+evaluated with the \emph{repair} operator, since with the penalty it never finds a feasible solution
+at $\alpha_{\text{tight}}=0.25$ -- \todo{A: confirm with numbers}).
+\textbf{Problem-specific heuristics}: A3 -- the Nelder--Mead simplex method \citep{nelder1965}
+(SciPy implementation \citep{scipy2020}), restarted from random points until the budget is used;
+A2 -- greedy packing by decreasing $u_j$ (exercise A2).
+
+\subsection{Implementation and code reuse}\owner{F + A}
+Python~3, NumPy \citep{numpy2020}, SciPy \citep{scipy2020}; repository and commit:
+\todo{GitHub URL + final commit hash}. \textbf{Reused:} SciPy's Nelder--Mead and HiGHS LP/MILP solvers
+(reference values only), NumPy/pandas/matplotlib. \textbf{Written by us} (with AI assistance, see
+\cref{app:ai}): the budget framework, all optimisation algorithms (compact implementations
+following the cited papers -- chosen over library versions so that every technique is counted
+with exactly the same evaluation budget and logged identically), repair/penalty operators,
+experiment runner and analysis scripts. All algorithms are covered by unit tests
+(\texttt{tests/}).

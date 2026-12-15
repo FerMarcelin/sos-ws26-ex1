@@ -1,0 +1,41 @@
+\section{Problems and instances}\label{sec:problems}
+
+\subsection{A3: continuous benchmark functions}\owner{F}
+We minimise three standard test functions on their usual domains, in
+$d\in\{2,10,30\}$ dimensions (definitions and optima from the Virtual Library of
+Simulation Experiments \citep{vlse}). All have the global optimum $f^*=0$.
+\begin{align}
+f_{\text{Ras}}(\mathbf{x}) &= 10d + \textstyle\sum_{i=1}^{d}\left[x_i^2 - 10\cos(2\pi x_i)\right],
+  & x_i&\in[-5.12,5.12], & \mathbf{x}^*&=\mathbf{0},\\
+f_{\text{Ros}}(\mathbf{x}) &= \textstyle\sum_{i=1}^{d-1}\left[100(x_{i+1}-x_i^2)^2 + (x_i-1)^2\right],
+  & x_i&\in[-5,10], & \mathbf{x}^*&=\mathbf{1},\\
+f_{\text{Sch}}(\mathbf{x}) &= 418.9829\,d - \textstyle\sum_{i=1}^{d} x_i\sin\!\sqrt{|x_i|},
+  & x_i&\in[-500,500], & x^*_i&\approx 420.9687.
+\end{align}
+The three landscapes were chosen to differ (exercise, A3):
+\textbf{Rastrigin} -- a regular grid of $\approx 10^d$ local optima, separable;
+\textbf{Rosenbrock} -- one long, narrow, curved valley, non-separable (variables interact);
+\textbf{Schwefel} -- deceptive: the global optimum lies near the corner of the domain,
+far from the next-best local optima, so attraction to good regions found early is misleading.
+\todo{optional: one 2-D contour figure of the three functions (Phase 4).}
+
+\subsection{A2: 0/1 multidimensional knapsack problem (MKP)}\owner{A}
+\begin{equation}
+\max_{\mathbf{x}\in\{0,1\}^n} \ \sum_{j=1}^{n} p_j x_j
+\quad\text{s.t.}\quad \sum_{j=1}^{n} r_{ij}x_j \le b_i,\quad i=1,\dots,m.
+\end{equation}
+The 0/1 knapsack problem of the lecture \slide{L02 s.89--90} is the case $m=1$.
+\textbf{Instances:} OR-Library set of \citet{chu1998}, files \texttt{mknapcb1--3}
+($m=5$; $n=100, 250, 500$) \citep{beasley1990}. Each file holds 30 instances; instances
+1--10, 11--20, 21--30 have tightness ratio $\alpha_{\text{tight}}=b_i/\sum_j r_{ij} =0.25, 0.50, 0.75$.
+We use instances 1, 11 and 21 of each file (one per tightness ratio), i.e.\ 9 instances,
+which gives the required three sizes and lets us study how tightness affects constraint handling.
+
+\textbf{Reference values.} For each instance we computed the LP-relaxation upper bound
+and the best solution found by the exact MILP solver HiGHS within a time limit
+\citep{highs} (script \texttt{mkp\_reference.py}); if the solver proved optimality the
+reference is the optimum, otherwise it is a best-known value. \todo{A: table with
+instance, LP bound, reference value, status (optimal/time limit); cross-check with
+OR-Library's \texttt{mkcbres} file and with the best-known values in the literature.}
+
+\resulttable{../data/mkp/references_table.tex}{create from data/mkp/references.csv (Phase 3)}

@@ -1,0 +1,14 @@
+# Phase 2 checkpoint for A2 on the REAL OR-Library data (quick, ~1-2 min).
+# Needs: python scripts/download_mkp.py  and  python scripts/mkp_reference.py ... (see manual)
+experiment: a2_smoke
+seeds: [0, 1, 2]
+budget: {per_item: 50}
+targets: [5.0, 1.0]
+problems:
+  - {type: mkp, files: [data/mkp/mknapcb1.txt], indices: [0, 20]}   # n=100, alpha 0.25 and 0.75
+algorithms:
+  - {name: ga_binary, problem_params: {handling: [repair, penalty]}}
+  - {name: bpso,      problem_params: {handling: [repair, penalty]}}
+  - {name: aco_mkp}
+  - {name: random_search_binary}
+  - {name: greedy_mkp}

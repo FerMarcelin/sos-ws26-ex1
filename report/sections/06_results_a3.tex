@@ -1,0 +1,24 @@
+\section{Results: A3 continuous functions}\label{sec:results-a3}\owner{F}
+\todo{F, Phase 4: \texttt{python scripts/make\_report\_assets.py results/a3\_tuning -{}-copy-to-report} and
+\texttt{... results/a3\_final -{}-copy-to-report}; then describe the figures. Report facts here,
+interpretation goes to \cref{sec:discussion}.}
+
+\subsection{Tuning and parameter sensitivity}
+\resultfig{figures/a3_tuning/sensitivity_pso_gbest.pdf}{PSO (gbest): median final gap over the $\omega\times c$ grid, $d=10$, 3 tuning seeds.}{fig:a3-sens-pso}
+\resultfig{figures/a3_tuning/sensitivity_ga_real.pdf}{Real-valued GA: median final gap over population size $\times$ mutation scale.}{fig:a3-sens-ga}
+\resultfig{figures/a3_tuning/sensitivity_acor.pdf}{ACO$_\mathbb{R}$: median final gap over archive size $k\times q$.}{fig:a3-sens-acor}
+\todo{chosen configuration per technique and why (one sentence each).}
+
+\subsection{Solution quality (Q1)}
+\resulttable{figures/a3_final/summary_table.tex}{final A3 table}
+\todo{which technique is best per function and dimension; distance to $f^*=0$.}
+
+\subsection{Convergence (Q2)}
+\resultfig{figures/a3_final/convergence_rastrigin_d30.pdf}{Rastrigin, $d=30$: best-so-far gap over evaluations (mean over 5 runs; band = IQR).}{fig:a3-conv-ras}
+\resultfig{figures/a3_final/convergence_rosenbrock_d30.pdf}{Rosenbrock, $d=30$.}{fig:a3-conv-ros}
+\resultfig{figures/a3_final/convergence_schwefel_d30.pdf}{Schwefel, $d=30$.}{fig:a3-conv-sch}
+\todo{evaluations to target ($\tau=1$, $0.01$) and success rates; gbest vs ring; constant vs decreasing $\omega$.}
+
+\subsection{Scaling with the dimension (Q3)}
+\resultfig[\linewidth]{figures/a3_final/scaling_rastrigin.pdf}{Rastrigin: final gap and runtime vs.\ $d$.}{fig:a3-scale-ras}
+\todo{same for Rosenbrock and Schwefel (or one combined figure).}

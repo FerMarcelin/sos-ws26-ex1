@@ -1,0 +1,21 @@
+\section{Results: A2 multidimensional knapsack}\label{sec:results-a2}\owner{A}
+\todo{A, Phase 4: \texttt{python scripts/make\_report\_assets.py results/a2\_tuning -{}-copy-to-report} and
+\texttt{... results/a2\_final -{}-copy-to-report}; then describe the figures. Facts here,
+interpretation in \cref{sec:discussion}.}
+
+\subsection{Tuning and parameter sensitivity}
+\resultfig{figures/a2_tuning/sensitivity_ga_binary.pdf}{Binary GA (repair): median gap [\%] over population size $\times$ mutation scale, $n=250$.}{fig:a2-sens-ga}
+\resultfig{figures/a2_tuning/sensitivity_bpso.pdf}{Binary PSO (repair): median gap over $\omega\times v_{\max}$.}{fig:a2-sens-bpso}
+\resultfig{figures/a2_tuning/sensitivity_aco_mkp.pdf}{ACO: median gap over evaporation $\rho\times\beta$.}{fig:a2-sens-aco}
+\resultfig{figures/a2_tuning/sensitivity_ga_binary_penalty_rho.pdf}{Penalty GA: median gap vs.\ penalty coefficient $\rho_{\text{pen}}$.}{fig:a2-sens-pen}
+
+\subsection{Solution quality and constraint handling (Q1)}
+\resulttable{figures/a2_final/summary_table.tex}{final A2 table}
+\todo{gap to the reference per instance; repair vs.\ penalty for GA and binary PSO; fraction of penalty runs that end feasible.}
+
+\subsection{Convergence (Q2)}
+\resultfig{figures/a2_final/convergence_mknapcb3_01.pdf}{$n=500$, $\alpha_{\text{tight}}=0.25$: best-so-far gap over evaluations.}{fig:a2-conv-500}
+\todo{evaluations to the 5\% and 1\% targets.}
+
+\subsection{Scaling with the number of items (Q3)}
+\resultfig[\linewidth]{figures/a2_final/scaling_mkp.pdf}{Final gap and runtime vs.\ $n$ (mean over instances and runs).}{fig:a2-scale}

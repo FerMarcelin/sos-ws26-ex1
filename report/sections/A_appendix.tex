@@ -1,0 +1,24 @@
+\section{Reproducing the results}\label{app:repro}
+\begin{verbatim}
+git clone <repository URL> && cd sos-ws26-ex1
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt && python -m pytest -q
+# A3
+python scripts/run_experiment.py configs/a3_tuning.yaml --jobs 4
+python scripts/run_experiment.py configs/a3_final.yaml  --jobs 4
+# A2 (data and reference values are committed in data/mkp/)
+python scripts/run_experiment.py configs/a2_tuning.yaml --jobs 4
+python scripts/run_experiment.py configs/a2_final.yaml  --jobs 4
+# tables and figures
+python scripts/make_report_assets.py results/a3_final --copy-to-report   # etc.
+\end{verbatim}
+Raw results: \texttt{results/<experiment>/runs.csv} (one row per run) and \texttt{traces.csv}
+(best-so-far at $\approx$100 checkpoints per run); \texttt{meta.json} records hardware, package
+versions, git commit and the configuration.
+
+\section{Use of AI tools}\label{app:ai}
+The use of AI tools was allowed and expected in this course. \todo{F + A: describe honestly, e.g.:
+Claude (Anthropic) was used to plan the study, draft the experiment framework and parts of this
+report; ChatGPT (OpenAI) was used for \dots. We ran, tested and reviewed all code ourselves; all
+results are from our own runs, and we can explain every design decision.}

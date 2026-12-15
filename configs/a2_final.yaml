@@ -1,0 +1,15 @@
+# Phase 4b - final A2 runs. m = 5, n in {100, 250, 500} (files mknapcb1-3),
+# one instance per tightness ratio (problems 1, 11, 21 -> indices 0, 10, 20),
+# seeds 0-4, budget 200 * n. FILL IN tuned values (TODO).
+experiment: a2_final
+seeds: {start: 0, count: 5}
+budget: {per_item: 200}
+targets: [5.0, 1.0]
+problems:
+  - {type: mkp, files: [data/mkp/mknapcb1.txt, data/mkp/mknapcb2.txt, data/mkp/mknapcb3.txt], indices: [0, 10, 20]}
+algorithms:
+  - {name: ga_binary, grid: {pop_size: 100, pm_scale: 1.0}, problem_params: {handling: [repair, penalty]}}   # TODO tuned
+  - {name: bpso,      grid: {w: 1.0, vmax: 4.0},          problem_params: {handling: [repair, penalty]}}   # TODO tuned
+  - {name: aco_mkp,   grid: {rho: 0.1, beta: 2.0}}                                                         # TODO tuned
+  - {name: random_search_binary, problem_params: {handling: repair}}
+  - {name: greedy_mkp}

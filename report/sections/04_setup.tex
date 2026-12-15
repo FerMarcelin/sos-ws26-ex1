@@ -1,0 +1,53 @@
+\section{Experimental setup}\label{sec:setup}\owner{F + A}
+The setup follows Section 2.2 of the exercise (same budget, repeated runs, same tuning
+effort, baselines, several sizes).
+
+\paragraph{Budgets} (fitness evaluations per run, identical for all techniques of a problem):
+\begin{center}\small
+\begin{tabular}{@{}lccc@{\qquad}lccc@{}}\toprule
+A3 & $d=2$ & $d=10$ & $d=30$ & A2 & $n=100$ & $n=250$ & $n=500$\\\midrule
+$10\,000\cdot d$ & 20\,000 & 100\,000 & 300\,000 & $200\cdot n$ & 20\,000 & 50\,000 & 100\,000\\\bottomrule
+\end{tabular}\end{center}
+The A3 budget is the one suggested in the exercise. For A2 we chose a budget that grows linearly with
+$n$ \todo{A: justify / adjust after the smoke test, e.g.\ by runtime}.
+
+\paragraph{Repeated runs.} Every configuration is run with 5 seeds (0--4). We report mean $\pm$ standard
+deviation, median and interquartile range, and the best run. \todo{optional: two-sided Mann--Whitney U test
+(5 vs.\ 5 runs) wherever we claim that one technique is better.}
+
+\paragraph{Tuning (same effort for every technique).} Each technique gets the same tuning effort: a
+$3\times3$ grid of its two main parameters (9 configurations), 3 tuning seeds (100--102, disjoint from the
+final seeds), full budget, on one representative size ($d=10$ for all three functions; for A2 the
+$n=250$, $\alpha_{\text{tight}}=0.5$ instance). The configuration with the best median gap is used in the final runs. The same grids
+form the sensitivity analysis (Q4):
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Technique & Parameter 1 & Parameter 2\\\midrule
+PSO (gbest) & $\omega\in\{0.4, 0.7298, 0.9\}$ & $c_1=c_2\in\{1.0, 1.49618, 2.0\}$\\
+GA (real) & $\mu\in\{20,50,100\}$ & $s_m\in\{0.5,1,2\}$ ($p_m=s_m/d$)\\
+ACO$_\mathbb{R}$ & $k\in\{10,50,100\}$ & $q\in\{0.01,0.1,0.5\}$\\\midrule
+GA (binary) & $\mu\in\{50,100,200\}$ & $s_m\in\{0.5,1,2\}$ ($p_m=s_m/n$)\\
+Binary PSO & $\omega\in\{0.6,0.8,1.0\}$ & $v_{\max}\in\{2,4,6\}$\\
+ACO (MKP) & $\rho\in\{0.02,0.1,0.3\}$ & $\beta\in\{1,2,5\}$\\
+GA + penalty (extra) & $\rho_{\text{pen}}\in\{0.5,1,2,5\}$ & --\\\bottomrule
+\end{tabular}\end{center}
+In addition, the final A3 runs compare two PSO topologies (gbest, ring) and two inertia settings
+(constant, linearly decreasing), as required by the exercise.
+
+\paragraph{Metrics.}
+\begin{itemize}[nosep]
+\item \textbf{Gap.} A3: absolute error $f(\mathbf{x})-f^*$ (a relative gap is undefined because $f^*=0$).
+  A2: $100\cdot(\text{ref}-\text{profit})/\text{ref}$ in \%, with the reference of \cref{sec:problems}.
+\item \textbf{Convergence:} best-so-far gap over evaluations, averaged over the 5 runs (line) with the
+  interquartile range (band).
+\item \textbf{Evaluations to target:} first evaluation at which the gap is $\le\tau$; A3: $\tau\in\{1, 0.01\}$,
+  A2: $\tau\in\{5\%, 1\%\}$ (the exercise's example ``within 5\% of the best-known value''), with the
+  fraction of runs that reach the target.
+\item \textbf{Runtime:} wall-clock seconds per run, on the hardware below.
+\end{itemize}
+
+\paragraph{Hardware and software.} \todo{from results/*/meta.json: CPU, cores, RAM, OS, Python/NumPy/SciPy
+versions; note that A3 and A2 ran on different laptops, so runtimes are compared only within a problem.}
+
+\paragraph{Reproducibility.} Every number in this report comes from a CSV file in \texttt{results/}
+produced by a committed YAML configuration (\cref{app:repro}).

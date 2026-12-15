@@ -1,0 +1,66 @@
+\section{Hypotheses (written before the experiments)}\label{sec:hypotheses}\owner{F + A}
+As required by the exercise, we wrote down what we expect \emph{before} running the
+tuning and final experiments (version of 14 Dec 2026; only a short pipeline test had been
+run, with a 5$\times$ smaller budget). Each hypothesis states the lecture concept behind it and
+how we test it. The column ``Outcome'' is filled in after the experiments
+(\cref{sec:discussion}); \cref{tab:hypotheses,tab:hypotheses-a2}. A refuted hypothesis is kept and explained, not deleted.
+
+\renewcommand{\arraystretch}{1.25}
+\begin{table}[ht]\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright}X>{\raggedright}X>{\raggedright}p{2.6cm}l@{}}\toprule
+ID & Expectation & Reason (lecture concept) & Test & Outcome\\\midrule
+\multicolumn{5}{@{}l}{\textbf{A3 -- continuous functions}}\\
+H1 & On Rastrigin and Schwefel ($d\ge10$) PSO-ring reaches a lower median gap than PSO-gbest; on Rosenbrock gbest is at least as good. &
+ fully connected: ``fast convergence, but subject to falling in local minimum'' \slide{L04 s.38}; ring ``increases diversity'' \slide{L04 s.39}. &
+ final gap, ring vs.\ gbest & \todo{}\\
+H2 & Schwefel is the hardest function for all techniques at $d\ge10$; PSO-gbest reaches the target $\tau=1$ least often. &
+ deceptive landscape: the swarm is attracted to good regions found early, far from the global optimum. &
+ success rate at $\tau=1$, gap & \todo{}\\
+H3 & The GA performs relatively better on Rastrigin than on Rosenbrock (rank among the metaheuristics). &
+ Rastrigin is separable, so per-gene crossover/mutation can combine good coordinates; Rosenbrock's curved valley needs coordinated moves. &
+ rank per function & \todo{}\\
+H4 & All gaps grow with $d$, random search fastest; at $d=2$ all metaheuristics reach $\tau=0.01$ on Rastrigin and Rosenbrock in $\ge 4$ of 5 runs. &
+ search-space volume grows exponentially with $d$; the budget only linearly. &
+ scaling plots, success rate & \todo{}\\
+H5 & Multistart Nelder--Mead is best on Rosenbrock (all $d$) and among the worst on Rastrigin and Schwefel for $d\ge10$. &
+ a local search finds the optimum of a single valley quickly but is trapped by many local optima \slide{L03 s.69--70}. &
+ rank per function & \todo{}\\
+H6 & Linearly decreasing $\omega$ (0.9$\to$0.4) is slower at first but reaches an equal or better final gap than constant $\omega$ on Rastrigin and Schwefel. &
+ high inertia = exploration early, low inertia = exploitation late. &
+ convergence curves & \todo{}\\
+H7 & PSO is most sensitive to $\omega$ (0.9 with $c=2$: no convergence within the budget; 0.4: premature convergence); the GA to the mutation rate; ACO$_\mathbb{R}$ to $q$. &
+ parameter tuning controls the exploration/exploitation balance \slide{L04 s.29}, \slide{L02 s.72--74}. &
+ sensitivity heatmaps & \todo{}\\\bottomrule
+\end{tabularx}
+\caption{Hypotheses for A3, written before the experiments.}\label{tab:hypotheses}
+\end{table}
+
+\begin{table}[ht]\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright}X>{\raggedright}X>{\raggedright}p{2.6cm}l@{}}\toprule
+ID & Expectation & Reason (lecture concept) & Test & Outcome\\\midrule
+\multicolumn{5}{@{}l}{\textbf{A2 -- multidimensional knapsack}}\\
+H8 & For GA and binary PSO, repair gives a lower gap than penalty on every instance, most clearly at $\alpha_{\text{tight}}=0.25$; the effect of the constraint handling is larger than the difference between techniques. &
+ most random bit strings are infeasible; repair moves every solution to the feasible boundary and adds problem knowledge (exercise A2). &
+ gap by handling $\times$ technique & \todo{}\\
+H9 & ACO reaches the 5\% target in the fewest evaluations, but at $n=500$ its final gap is not better than GA-repair. &
+ heuristic $\eta$ gives near-greedy ants from the start; positive feedback can lead to stagnation \slide{L03 s.76}. &
+ evaluations to target, final gap & \todo{}\\
+H10 & Binary PSO (repair) is the weakest of the three repair-based techniques at $n=500$. &
+ the sigmoid rule resamples every bit each iteration, so the swarm behaves like a noisy random search around $\gbest$ \citep{kennedy1997binary}. &
+ final gap & \todo{}\\
+H11 & Greedy is within $\approx$1--3\% of the reference; random search with repair is better than greedy; random search with penalty finds no feasible solution at $\alpha_{\text{tight}}=0.25$. &
+ the repair operator itself is a greedy heuristic. &
+ baseline gaps & \todo{}\\
+H12 & Gaps grow with $n$ at the budget $200\cdot n$; time per evaluation grows roughly linearly with $n$. &
+ larger search space; repair and construction cost $O(nm)$ per solution. &
+ scaling plots & \todo{}\\
+H13 & ACO is most sensitive to $\rho$ (large $\rho$ $\Rightarrow$ early stagnation); the penalty GA to $\rho_{\text{pen}}$ (too small $\Rightarrow$ infeasible results). &
+ evaporation balances exploration/exploitation \slide{L03 s.55, s.76}; ``optimal $r_i$ are problem dependent'' \slide{L04 s.50}. &
+ sensitivity plots & \todo{}\\\midrule
+\multicolumn{5}{@{}l}{\textbf{Across problems}}\\
+H14 & PSO ranks better on A3 than on A2; ACO ranks better on A2 than on A3. &
+ PSO was designed for continuous problems \slide{L04 s.56}; ACO for discrete, constructive problems \slide{L03 s.38}. &
+ rank of each technique per problem & \todo{}\\\bottomrule
+\end{tabularx}
+\caption{Hypotheses for A2 and across problems, written before the experiments.}\label{tab:hypotheses-a2}
+\end{table}

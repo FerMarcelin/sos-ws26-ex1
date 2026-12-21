@@ -1,0 +1,70 @@
+{
+  "environment": {
+    "python": "3.13.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+    "cpu_count": 16,
+    "git_commit": "aad3650",
+    "timestamp": "2026-12-21 05:45:34"
+  },
+  "config": {
+    "experiment": "a3_smoke",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "budget": {
+      "per_dim": 2000
+    },
+    "targets": [
+      1.0,
+      0.01
+    ],
+    "problems": [
+      {
+        "type": "continuous",
+        "functions": [
+          "rastrigin",
+          "rosenbrock",
+          "schwefel"
+        ],
+        "dims": [
+          2,
+          10
+        ]
+      }
+    ],
+    "algorithms": [
+      {
+        "name": "pso",
+        "label": "pso_gbest",
+        "grid": {
+          "topology": "gbest"
+        }
+      },
+      {
+        "name": "pso",
+        "label": "pso_ring",
+        "grid": {
+          "topology": "ring"
+        }
+      },
+      {
+        "name": "ga_real"
+      },
+      {
+        "name": "acor"
+      },
+      {
+        "name": "random_search"
+      },
+      {
+        "name": "nelder_mead"
+      }
+    ]
+  }
+}

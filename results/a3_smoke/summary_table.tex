@@ -1,0 +1,54 @@
+\begin{table}[t]
+\centering\small
+\caption{Experiment \texttt{a3\_smoke}: final absolute error $f-f^*$ over 3 seeds; Hit = fraction of runs reaching the target.}
+\label{tab:a3_smoke}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrr}
+\toprule
+Problem & Method & Mean $\pm$ std & Median & Best & Time [s] & Hit $\le1$ & Hit $\le0.01$ \\
+\midrule
+rastrigin\_d10 & acor & 24.5 $\pm$ 8.4 & 20.5 & 18.9 & 0.20 & 0\% & 0\% \\
+ & ga\_real & 0.78 $\pm$ 1.1 & 0.196 & 0.0974 & 0.08 & 67\% & 0\% \\
+ & nelder\_mead & 60 $\pm$ 3.8 & 61.7 & 55.7 & 0.74 & 0\% & 0\% \\
+ & pso\_gbest & 6.63 $\pm$ 3 & 5.97 & 3.98 & 0.04 & 0\% & 0\% \\
+ & pso\_ring & 7.96 $\pm$ 3 & 7.96 & 4.97 & 0.05 & 0\% & 0\% \\
+ & random\_search & 64.5 $\pm$ 5.9 & 67.4 & 57.7 & 0.01 & 0\% & 0\% \\
+\midrule
+rastrigin\_d2 & acor & 0 $\pm$ 0 & 0 & 0 & 0.05 & 100\% & 100\% \\
+ & ga\_real & 0.00382 $\pm$ 0.0037 & 0.00336 & 0.000348 & 0.02 & 100\% & 100\% \\
+ & nelder\_mead & 2.32 $\pm$ 1.5 & 1.99 & 0.995 & 0.14 & 33\% & 0\% \\
+ & pso\_gbest & 4.82e-09 $\pm$ 4.4e-09 & 5.85e-09 & 8.29e-12 & 0.01 & 100\% & 100\% \\
+ & pso\_ring & 3.78e-06 $\pm$ 3.3e-06 & 4.88e-06 & 7.8e-08 & 0.01 & 100\% & 100\% \\
+ & random\_search & 0.526 $\pm$ 0.25 & 0.644 & 0.241 & 0.00 & 100\% & 0\% \\
+\midrule
+rosenbrock\_d10 & acor & 2.31 $\pm$ 1.1 & 2.83 & 1.1 & 0.23 & 0\% & 0\% \\
+ & ga\_real & 3.97 $\pm$ 1.5 & 4.62 & 2.29 & 0.07 & 0\% & 0\% \\
+ & nelder\_mead & 6.38e-21 $\pm$ 2.6e-21 & 7.67e-21 & 3.4e-21 & 0.83 & 100\% & 100\% \\
+ & pso\_gbest & 3.28 $\pm$ 1 & 3.12 & 2.35 & 0.05 & 0\% & 0\% \\
+ & pso\_ring & 0.516 $\pm$ 0.45 & 0.697 & 9.71e-05 & 0.05 & 100\% & 33\% \\
+ & random\_search & 6.82e+03 $\pm$ 4.3e+03 & 4.5e+03 & 4.15e+03 & 0.00 & 0\% & 0\% \\
+\midrule
+rosenbrock\_d2 & acor & 1.09e-06 $\pm$ 4.8e-07 & 1.28e-06 & 5.41e-07 & 0.04 & 100\% & 100\% \\
+ & ga\_real & 0.00842 $\pm$ 0.0095 & 0.00528 & 0.000862 & 0.01 & 100\% & 67\% \\
+ & nelder\_mead & 1.07e-22 $\pm$ 4.1e-24 & 1.06e-22 & 1.03e-22 & 0.15 & 100\% & 100\% \\
+ & pso\_gbest & 1.52e-05 $\pm$ 2.3e-05 & 2.93e-06 & 1.22e-06 & 0.01 & 100\% & 100\% \\
+ & pso\_ring & 6.02e-05 $\pm$ 7.5e-05 & 1.73e-05 & 1.6e-05 & 0.01 & 100\% & 100\% \\
+ & random\_search & 0.123 $\pm$ 0.2 & 0.00634 & 0.00518 & 0.00 & 100\% & 67\% \\
+\midrule
+schwefel\_d10 & acor & 1.11e+03 $\pm$ 3.4e+02 & 1.31e+03 & 715 & 0.21 & 0\% & 0\% \\
+ & ga\_real & 750 $\pm$ 68 & 711 & 711 & 0.06 & 0\% & 0\% \\
+ & nelder\_mead & 1.66e+03 $\pm$ 2.2e+02 & 1.77e+03 & 1.4e+03 & 0.72 & 0\% & 0\% \\
+ & pso\_gbest & 730 $\pm$ 4.3e+02 & 908 & 237 & 0.04 & 0\% & 0\% \\
+ & pso\_ring & 863 $\pm$ 4.4e+02 & 1.07e+03 & 357 & 0.05 & 0\% & 0\% \\
+ & random\_search & 1.71e+03 $\pm$ 41 & 1.71e+03 & 1.67e+03 & 0.01 & 0\% & 0\% \\
+\midrule
+schwefel\_d2 & acor & 79 $\pm$ 68 & 118 & 0 & 0.04 & 33\% & 33\% \\
+ & ga\_real & 39.5 $\pm$ 68 & 0.101 & 0.000431 & 0.01 & 67\% & 33\% \\
+ & nelder\_mead & 79 $\pm$ 68 & 118 & 0 & 0.13 & 33\% & 33\% \\
+ & pso\_gbest & 79 $\pm$ 68 & 118 & 4.51e-09 & 0.01 & 33\% & 33\% \\
+ & pso\_ring & 39.5 $\pm$ 68 & 1.13e-06 & 1.04e-06 & 0.01 & 67\% & 67\% \\
+ & random\_search & 3.45 $\pm$ 0.77 & 3.39 & 2.71 & 0.00 & 0\% & 0\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
